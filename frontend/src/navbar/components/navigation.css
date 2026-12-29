@@ -1,0 +1,160 @@
+﻿.mh-header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: #183631;
+  box-shadow: 0 3px 12px #19372c0b;
+  border-bottom: 1px solid #e5ebe8;
+}
+.mh-top,
+.mh-strip {
+  max-width: 1472px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 72px);
+}
+.mh-top {
+  height: 84px;
+  gap: 4vw;
+}
+.mh-search {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  background: #f3f6f4;
+  border: 1px solid #e1e9e5;
+  width: min(39vw, 550px);
+  border-radius: 32px;
+  padding: 13px 20px;
+  color: #56706a;
+  font-size: 14px;
+}
+.mh-tools,
+.mh-action,
+.mh-links,
+.mh-shortcuts,
+.mh-strip :is(button, a) {
+  display: flex;
+  align-items: center;
+}
+.mh-action,
+.mh-shortcuts a,
+.mh-links button {
+  gap: 8px;
+}
+.mh-action {
+  min-height: 40px;
+  justify-content: center;
+  padding: 0 13px;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 24px;
+}
+.mh-action span:first-of-type {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mh-action[aria-label="Cart"] {
+  background: #114d43;
+  color: white;
+  padding-inline: 18px;
+  margin-left: 8px;
+}
+.mh-action span.absolute {
+  top: -4px;
+  right: -3px;
+  border: 1px solid white;
+}
+.mh-strip {
+  border-top: 1px solid #eff2ef;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.mh-links,
+.mh-shortcuts {
+  gap: clamp(14px, 1.85vw, 32px);
+  white-space: nowrap;
+}
+.mh-links a svg {
+  display: none;
+}
+.mh-links a[aria-current],
+.mh-links :is(a, button):hover,
+.mh-shortcuts a:hover {
+  color: #0b7666;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.mh-shortcuts {
+  font-size: 13px;
+  color: #45645d;
+}
+.mh-more {
+  padding-right: 20px;
+  border-right: 1px solid #dae4df;
+  font-weight: 650;
+}
+.mh-header button {
+  cursor: pointer;
+}
+.mh-action:hover,
+.mh-search:hover {
+  background: #e5f1ec;
+  color: #153e35;
+}
+@media (max-width: 1120px) {
+  .mh-shortcuts a:first-child {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .mh-top {
+    height: 66px;
+    gap: 0;
+    padding-inline: 10px;
+  }
+  .mh-search,
+  .mh-shortcuts {
+    display: none;
+  }
+  .mh-action {
+    padding: 0;
+    width: 36px;
+  }
+  .mh-action[aria-label="Cart"] {
+    margin-left: 3px;
+    padding: 0;
+  }
+  .mh-strip {
+    min-height: 40px;
+    font-size: 13px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .mh-links {
+    gap: 20px;
+    padding-right: 20px;
+  }
+  .mh-more {
+    padding-right: 12px;
+  }
+  .mh-links a {
+    padding: 10px 0;
+  }
+  .mh-top > a {
+    margin-right: auto;
+    margin-left: 9px;
+  }
+}
+@media (min-width: 1024px) {
+  .mh-header ~ * aside.sticky {
+    top: 148px;
+    max-height: calc(100vh - 164px);
+  }
+}

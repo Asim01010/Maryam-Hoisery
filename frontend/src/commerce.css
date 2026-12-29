@@ -1,0 +1,153 @@
+﻿.commerce {
+  color: #172f35;
+  font-size: 15px;
+}
+.commerce h2 {
+  font-size: 1.17rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+.commerce label {
+  display: block;
+  font-weight: 550;
+  font-size: 14px;
+  min-width: 0;
+}
+.commerce :is(input, select, textarea) {
+  background: white;
+  min-width: 0;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d9e3e4;
+  border-radius: 9px;
+  font-weight: 400;
+  font-size: 16px;
+}
+.commerce label :is(input, select, textarea) {
+  margin-top: 5px;
+}
+.commerce :focus-visible {
+  outline: 2px solid #229783;
+  outline-offset: 2px;
+}
+.commerce button {
+  background: #fff;
+  border: 1px solid #dae4e3;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.commerce button:hover {
+  background: #e4f5ef;
+}
+.commerce button.primary {
+  color: white;
+  background: #097965;
+  border-color: #097965;
+}
+.commerce button.primary:hover {
+  background: #065949;
+}
+.commerce button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.commerce .panel {
+  background: white;
+  border: 1px solid #e1e9e7;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 8px #183d3810;
+}
+.commerce small {
+  color: #617477;
+}
+.commerce .tag {
+  font-size: 13px;
+  text-transform: capitalize;
+  background: #def5eb;
+  color: #12624b;
+  border-radius: 20px;
+  padding: 5px 12px;
+  align-self: flex-start;
+}
+.office {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f4f7f6;
+}
+.office .rail {
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  color: white;
+  background: linear-gradient(165deg, #142f33, #092425);
+}
+.office .rail button {
+  width: 100%;
+  justify-content: start;
+  border: none;
+  padding: 14px;
+  color: #c1d5d5;
+  background: none;
+  margin-bottom: 5px;
+}
+.office .rail button:is(.active, :hover) {
+  background: #23504f;
+  color: white;
+}
+.office summary {
+  cursor: pointer;
+  color: #076653;
+  font-weight: 600;
+}
+@media (max-width: 850px) {
+  .office {
+    display: block;
+  }
+  .office .rail {
+    height: auto;
+    position: static;
+    display: grid;
+    grid-template-columns: 130px auto;
+    padding: 12px;
+    gap: 10px;
+  }
+  .office .rail p {
+    display: none;
+  }
+  .office .rail nav {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1/-1;
+    overflow: auto;
+  }
+  .office .rail button {
+    padding: 10px;
+    width: auto;
+    margin: 0;
+  }
+  .office .rail > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  .commerce .panel {
+    padding: 16px;
+  }
+}

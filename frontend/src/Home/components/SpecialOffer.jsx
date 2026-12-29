@@ -1,6 +1,6 @@
 // SpecialOffer.jsx
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   Heart,
   Repeat,
@@ -20,12 +20,12 @@ const SpecialOffer = () => {
   const autoPlayRef = useRef(null);
 
   // Timer deadline (7 days from now) for each product
-  const deadline = new Date();
-  deadline.setDate(deadline.getDate() + 7);
+
 
   // Timer calculation
   useEffect(() => {
-    const timer = setInterval(() => {
+    const deadline = Date.now()+7*86400000;
+ const timer = setInterval(() => {
       const now = new Date();
       const difference = deadline - now;
 
@@ -225,7 +225,7 @@ const SpecialOffer = () => {
     <div className="w-full py-16 lg:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -238,7 +238,7 @@ const SpecialOffer = () => {
           <p className="text-gray-600 max-w-2xl mx-auto">
             Grab these exclusive deals before they're gone!
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Slider Container */}
         <div className="relative">
@@ -260,7 +260,7 @@ const SpecialOffer = () => {
           {/* Slides */}
           <div className="overflow-hidden">
             <AnimatePresence mode="wait">
-              <motion.div
+              <Motion.div
                 key={currentSlide}
                 initial={{ opacity: 0, x: 100 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -269,7 +269,7 @@ const SpecialOffer = () => {
                 className={`grid ${gridColsClass} gap-6`}
               >
                 {currentItems.map((item, index) => (
-                  <motion.div
+                  <Motion.div
                     key={item.id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -293,7 +293,7 @@ const SpecialOffer = () => {
                       <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
                         {/* Wishlist */}
                         <div className="relative">
-                          <motion.button
+                          <Motion.button
                             onMouseEnter={() => setHoveredIcon("wishlist")}
                             onMouseLeave={() => setHoveredIcon(null)}
                             whileHover={{ scale: 1.1 }}
@@ -307,26 +307,26 @@ const SpecialOffer = () => {
                                   : "text-gray-600"
                               }`}
                             />
-                          </motion.button>
+                          </Motion.button>
 
                           {/* Tooltip */}
                           <AnimatePresence>
                             {hoveredIcon === "wishlist" && (
-                              <motion.div
+                              <Motion.div
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -10 }}
                                 className="absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap bg-gray-900 text-white text-xs py-1 px-2 rounded"
                               >
                                 Add to wishlist
-                              </motion.div>
+                              </Motion.div>
                             )}
                           </AnimatePresence>
                         </div>
 
                         {/* Compare */}
                         <div className="relative">
-                          <motion.button
+                          <Motion.button
                             onMouseEnter={() => setHoveredIcon("compare")}
                             onMouseLeave={() => setHoveredIcon(null)}
                             whileHover={{ scale: 1.1 }}
@@ -340,26 +340,26 @@ const SpecialOffer = () => {
                                   : "text-gray-600"
                               }`}
                             />
-                          </motion.button>
+                          </Motion.button>
 
                           {/* Tooltip */}
                           <AnimatePresence>
                             {hoveredIcon === "compare" && (
-                              <motion.div
+                              <Motion.div
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -10 }}
                                 className="absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap bg-gray-900 text-white text-xs py-1 px-2 rounded"
                               >
                                 Add to compare
-                              </motion.div>
+                              </Motion.div>
                             )}
                           </AnimatePresence>
                         </div>
 
                         {/* Quick View */}
                         <div className="relative">
-                          <motion.button
+                          <Motion.button
                             onMouseEnter={() => setHoveredIcon("quickview")}
                             onMouseLeave={() => setHoveredIcon(null)}
                             whileHover={{ scale: 1.1 }}
@@ -373,19 +373,19 @@ const SpecialOffer = () => {
                                   : "text-gray-600"
                               }`}
                             />
-                          </motion.button>
+                          </Motion.button>
 
                           {/* Tooltip */}
                           <AnimatePresence>
                             {hoveredIcon === "quickview" && (
-                              <motion.div
+                              <Motion.div
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -10 }}
                                 className="absolute right-full mr-2 top-1/2 -translate-y-1/2 whitespace-nowrap bg-gray-900 text-white text-xs py-1 px-2 rounded"
                               >
                                 Quick view
-                              </motion.div>
+                              </Motion.div>
                             )}
                           </AnimatePresence>
                         </div>
@@ -393,7 +393,7 @@ const SpecialOffer = () => {
 
                       {/* Images */}
                       <AnimatePresence mode="wait">
-                        <motion.img
+                        <Motion.img
                           key={hoveredItem === item.id ? "hover" : "default"}
                           src={
                             hoveredItem === item.id
@@ -481,7 +481,7 @@ const SpecialOffer = () => {
                         {/* Add to Cart Button (Appears on Price Hover) */}
                         <AnimatePresence>
                           {hoveredPrice === item.id && (
-                            <motion.button
+                            <Motion.button
                               initial={{ opacity: 0, x: -20 }}
                               animate={{ opacity: 1, x: 0 }}
                               exit={{ opacity: 0, x: -20 }}
@@ -493,14 +493,14 @@ const SpecialOffer = () => {
                               <span className="text-sm font-medium">
                                 Add to Cart
                               </span>
-                            </motion.button>
+                            </Motion.button>
                           )}
                         </AnimatePresence>
                       </div>
                     </div>
-                  </motion.div>
+                  </Motion.div>
                 ))}
-              </motion.div>
+              </Motion.div>
             </AnimatePresence>
           </div>
 
@@ -512,7 +512,7 @@ const SpecialOffer = () => {
                 onClick={() => goToSlide(index)}
                 className="focus:outline-none"
               >
-                <motion.div
+                <Motion.div
                   className="h-1 bg-gray-300 rounded-full overflow-hidden"
                   initial={false}
                   animate={{
@@ -523,7 +523,7 @@ const SpecialOffer = () => {
                   transition={{ duration: 0.3 }}
                 >
                   {currentSlide === index && (
-                    <motion.div
+                    <Motion.div
                       className="h-full bg-[#48CAB2]"
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
@@ -531,7 +531,7 @@ const SpecialOffer = () => {
                       key={currentSlide}
                     />
                   )}
-                </motion.div>
+                </Motion.div>
               </button>
             ))}
           </div>

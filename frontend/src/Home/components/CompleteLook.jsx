@@ -1,9 +1,11 @@
-// SpecialOffer.jsx
-import { motion } from "framer-motion";
+import {useNavigate} from "react-router-dom";
+// CompleteLook.jsx
+import { motion as Motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 
-const SpecialOffer = () => {
+const CompleteLook = () => {
+ const navigate=useNavigate();
   const [hoveredWomen, setHoveredWomen] = useState(false);
   const [hoveredMen, setHoveredMen] = useState(false);
 
@@ -11,7 +13,7 @@ const SpecialOffer = () => {
     <div className="w-full bg-white py-16 lg:py-20">
       <div className="mx-auto md:px-0 px-5">
         {/* Section Title */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -21,12 +23,12 @@ const SpecialOffer = () => {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900">
             Shop by Category
           </h2>
-        </motion.div>
+        </Motion.div>
 
         {/* Split Container with Gap */}
         <div className="flex flex-col lg:flex-row gap-3 lg:gap-4">
           {/* Women's Section */}   
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -48,28 +50,28 @@ const SpecialOffer = () => {
             {/* Content - Top Left */}
             <div className="absolute top-8 left-8 md:top-10 md:left-10 lg:top-12 lg:left-12">
               {/* First Heading */}
-              <motion.p
+              <Motion.p
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
                 className="text-white/80 text-sm md:text-base font-light tracking-wider mb-2"
               >
                 Complete your Look
-              </motion.p>
+              </Motion.p>
 
               {/* Second Heading with Underline */}
               <div className="relative inline-block">
-                <motion.h2
+                <Motion.h2
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
                   className="text-3xl md:text-4xl lg:text-5xl font-bold text-white"
                 >
                   Women's
-                </motion.h2>
+                </Motion.h2>
 
                 {/* Underline Animation */}
-                <motion.div
+                <Motion.div
                   className="absolute -bottom-2 left-0 h-0.5 bg-white origin-left"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: hoveredWomen ? 1 : 0 }}
@@ -78,24 +80,24 @@ const SpecialOffer = () => {
               </div>
 
               {/* Description (optional) */}
-              <motion.p
+              <Motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
                 className="text-white/60 text-sm mt-4 max-w-xs hidden md:block"
               >
                 Discover the latest trends in women's fashion
-              </motion.p>
+              </Motion.p>
             </div>
 
             {/* Button - Bottom Left */}
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
               className="absolute bottom-8 left-8 md:bottom-10 md:left-10 lg:bottom-12 lg:left-12"
             >
-              <motion.button
+              <Motion.button onClick={()=>navigate("/products?gender=Women")}
                 whileHover={{
                   scale: 1.05,
                   backgroundColor: "#333333",
@@ -105,15 +107,15 @@ const SpecialOffer = () => {
               >
                 Discover Now!
                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </motion.button>
-            </motion.div>
+              </Motion.button>
+            </Motion.div>
 
             {/* Decorative Element */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-white/10 to-transparent" />
-          </motion.div>
+          </Motion.div>
 
           {/* Men's Section */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -135,28 +137,28 @@ const SpecialOffer = () => {
             {/* Content - Top Left */}
             <div className="absolute top-8 left-8 md:top-10 md:left-10 lg:top-12 lg:left-12">
               {/* First Heading */}
-              <motion.p
+              <Motion.p
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="text-white/80 text-sm md:text-base font-light tracking-wider mb-2"
               >
                 Top Trending Style
-              </motion.p>
+              </Motion.p>
 
               {/* Second Heading with Underline */}
               <div className="relative inline-block">
-                <motion.h2
+                <Motion.h2
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
                   className="text-3xl md:text-4xl lg:text-5xl font-bold text-white"
                 >
                   Men's
-                </motion.h2>
+                </Motion.h2>
 
                 {/* Underline Animation */}
-                <motion.div
+                <Motion.div
                   className="absolute -bottom-2 left-0 h-0.5 bg-white origin-left"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: hoveredMen ? 1 : 0 }}
@@ -165,24 +167,24 @@ const SpecialOffer = () => {
               </div>
 
               {/* Description (optional) */}
-              <motion.p
+              <Motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
                 className="text-white/60 text-sm mt-4 max-w-xs hidden md:block"
               >
                 Explore our premium collection for men
-              </motion.p>
+              </Motion.p>
             </div>
 
             {/* Button - Bottom Left */}
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
               className="absolute bottom-8 left-8 md:bottom-10 md:left-10 lg:bottom-12 lg:left-12"
             >
-              <motion.button
+              <Motion.button onClick={()=>navigate("/products?gender=Men")}
                 whileHover={{
                   scale: 1.05,
                   backgroundColor: "#333333",
@@ -192,16 +194,16 @@ const SpecialOffer = () => {
               >
                 Discover Now!
                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </motion.button>
-            </motion.div>
+              </Motion.button>
+            </Motion.div>
 
             {/* Decorative Element */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-white/10 to-transparent" />
-          </motion.div>
+          </Motion.div>
         </div>
 
         {/* Bottom Description */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
@@ -211,10 +213,10 @@ const SpecialOffer = () => {
           <p className="text-gray-600 text-lg">
             Find your perfect style with our exclusive collections
           </p>
-        </motion.div>
+        </Motion.div>
       </div>
     </div>
   );
 };
 
-export default SpecialOffer;
+export default CompleteLook;
