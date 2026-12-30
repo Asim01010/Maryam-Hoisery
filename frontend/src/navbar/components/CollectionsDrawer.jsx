@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import DrawerShell from "./DrawerShell";
 
 const U = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=70`;

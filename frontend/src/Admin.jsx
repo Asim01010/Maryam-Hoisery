@@ -1,5 +1,5 @@
 ﻿import { createElement, useEffect, useState } from "react";
-import { Navigate, Link } from "react-router-dom";
+import { Navigate, Link } from "@/navigation";
 import {
   LayoutDashboard,
   Package,

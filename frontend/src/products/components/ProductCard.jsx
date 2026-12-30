@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { useState } from "react";
 import { motion as Motion } from "framer-motion";
 import { Heart, Eye, ShoppingBag } from "lucide-react";

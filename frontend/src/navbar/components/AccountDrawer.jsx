@@ -1,6 +1,6 @@
 // Account panel. `user` is null until the MERN auth backend exists (guest view). Pass { name, email }
 // plus onLogout from Nav once login works and the signed-in view below lights up.
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/navigation";
 import {
   User,
   Package,

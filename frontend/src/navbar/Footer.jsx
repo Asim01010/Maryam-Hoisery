@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+﻿import { Link } from "@/navigation";
 import { shopLinks } from "./links";
 import { useUser } from "../shop";
 export default function Footer() {

@@ -410,6 +410,16 @@ let up = await fetch(base + "/products/" + p._id + "/image", {
   body: form,
 });
 assert.equal(up.status, 200);
+const uploaded = (await up.json()).data.images.at(-1);
+const photo = await fetch(new URL(uploaded, base));
+assert.equal(photo.status, 200);
+assert.equal(photo.headers.get("content-type"), "image/png");
+assert.ok((await photo.arrayBuffer()).byteLength >= 8);
+if (process.env.TEST_NEXT === "YES") {
+  const detail = await fetch(new URL("/products/" + p._id, base));
+  assert.equal(detail.status, 200);
+  assert.ok((await detail.text()).includes(p.name));
+}
 let rid = review.data._id;
 await check(
   "PATCH",

@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState, useRef } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate } from "@/navigation";
 import { useCart } from "./useCart";
 import { api, linesFor, useUser } from "../shop";
 import { formatPKR as money } from "../products/utils/formatPKR";

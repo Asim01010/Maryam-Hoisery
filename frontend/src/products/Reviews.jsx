@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { api, useUser } from "../shop";
 import { Star } from "lucide-react";
 export default function Reviews({ id, list, refresh }) {

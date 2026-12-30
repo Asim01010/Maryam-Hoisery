@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { motion as Motion } from "framer-motion";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { COLORS } from "../../products/data/filterOptions";

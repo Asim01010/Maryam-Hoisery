@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { motion as Motion } from "framer-motion";
 import { Tag, X, ShieldCheck, Truck, ArrowRight } from "lucide-react";
 import { formatPKR } from "../../products/utils/formatPKR";

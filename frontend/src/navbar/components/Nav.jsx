@@ -1,10 +1,10 @@
 import { PRODUCTS } from "../../products/data/catalog";
 import { ChevronDown, PackageCheck, LayoutDashboard } from "lucide-react";
-import "./navigation.css";
+
 import Brand from "../../Brand";
 import { api, useUser, logout } from "../../shop";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/navigation";
 import {
   Menu,
   Search,

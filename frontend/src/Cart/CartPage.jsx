@@ -1,6 +1,6 @@
 // CartPage.jsx - visual cart. Items come from CartProvider (localStorage for now, MERN cart API later).
 import { useState, useEffect, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/navigation";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, ShoppingBag, Undo2, Check } from "lucide-react";
 import { useCart } from "./useCart";

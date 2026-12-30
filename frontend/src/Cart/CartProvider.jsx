@@ -125,13 +125,14 @@ function reducer(state, action) {
     ),
   };
 }
-function makeStore() {
+function makeStore(persist) {
   const store = configureStore({
     reducer: { cart: reducer },
     preloadedState: { cart: { items: load(), lastRemoved: null } },
-    devTools: import.meta.env.DEV,
+    devTools: process.env.NODE_ENV === "development",
   });
   store.subscribe(() => {
+    if (!persist) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(store.getState().cart.items));
     } catch {
@@ -140,7 +141,7 @@ function makeStore() {
   });
   return store;
 }
-export default function CartProvider({ children }) {
-  const [store] = useState(makeStore);
+export default function CartProvider({ children, persist = true }) {
+  const [store] = useState(() => makeStore(persist));
   return <Provider store={store}>{children}</Provider>;
 }

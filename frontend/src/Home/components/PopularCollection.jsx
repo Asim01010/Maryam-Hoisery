@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/navigation";
 // PopularCollections.jsx
 import { motion as Motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";

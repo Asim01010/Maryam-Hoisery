@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { motion as Motion } from "framer-motion";
 import { Eye, EyeOff, AlertCircle } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 
 export const BRAND = "Maryam Hosiery"; // <- replace with your store name
 export const ACCENT = "#48CAB2";

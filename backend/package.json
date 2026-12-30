@@ -1,15 +1,14 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Maryam Hosiery Ecommerce REST API",
-  "main": "server.js",
+  "description": "Compatibility commands for the unified Next.js project",
   "scripts": {
-    "test": "node tests/integration.mjs",
-    "dev": "nodemon server.js",
-    "start": "node server.js",
-    "dev:shop": "node tests/dev.mjs --catalog",
-    "dev:admin": "node tests/local-admin.mjs",
-    "dev:replica": "node tests/dev.mjs"
+    "dev": "npm --prefix ../frontend run dev",
+    "start": "npm --prefix ../frontend start",
+    "test": "npm --prefix ../frontend test",
+    "dev:shop": "npm --prefix ../frontend run dev:shop",
+    "dev:admin": "npm --prefix ../frontend run dev:admin --",
+    "dev:replica": "npm --prefix ../frontend run dev:replica"
   },
   "keywords": [],
   "author": "",

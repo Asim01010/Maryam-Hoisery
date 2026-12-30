@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { useCart } from "../../Cart/useCart";
 import { useState, useEffect } from "react";
 import { motion as Motion } from "framer-motion";

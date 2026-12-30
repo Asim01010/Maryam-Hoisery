@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { X } from "lucide-react";
 import { FREE_SHIPPING_MIN } from "../../Cart/cartHelpers";
 import { formatPKR } from "../../products/utils/formatPKR";

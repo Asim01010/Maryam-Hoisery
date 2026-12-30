@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { Minus, Plus, Trash2, ShoppingBag, Truck } from "lucide-react";
 import DrawerShell from "./DrawerShell";
 import { useCart } from "../../Cart/useCart";

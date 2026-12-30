@@ -1,8 +1,8 @@
 import { signIn } from "../shop";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "@/navigation";
 // Login.jsx
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/navigation";
 import { Mail, Lock } from "lucide-react";
 import { AuthLayout, InputField, SubmitButton } from "./AuthLayout";
 

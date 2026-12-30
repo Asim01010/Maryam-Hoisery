@@ -1,7 +1,7 @@
 // AllProductsPage.jsx - visual frontend with sample data. Filtering runs client-side for now;
 // it will move to GET /api/products (MongoDB) once the design is approved.
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "@/navigation";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   Search,

@@ -1,6 +1,6 @@
 // Full-width search panel under the top of the page. Enter -> /products?q=...
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/navigation";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { PRODUCTS } from "../../products/data/catalog"; // TEMP until GET /api/products/suggestions
