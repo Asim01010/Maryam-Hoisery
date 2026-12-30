@@ -27,7 +27,11 @@ try {
     TEST_ADMIN_PASSWORD: password,
   });
   const app = (await import("../server/app.js")).default;
-  const { connectDB } = await import("../server/config/database.js");
+  const { connectDB, databaseFailure } = await import("../server/config/database.js");
+  assert.deepEqual(databaseFailure({ code: 8000, message: "bad auth : authentication failed private text" }),
+    { code: 8000, reason: "authentication" });
+  assert.equal(databaseFailure({ code: 13 }).reason, "permissions");
+  assert.equal(databaseFailure({ code: 11000 }).reason, "index-conflict");
   await connectDB();
   await mongoose.model("User").create({
     name: "Admin",
