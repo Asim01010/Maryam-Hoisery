@@ -1,14 +1,8 @@
 // Hero2.jsx - Enhanced with always-visible descriptions and hover button overflow
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 
-const Hero2 = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const autoPlayRef = useRef(null);
-
-  // Slides with 3 images each
   const slides = [
     {
       id: 1,
@@ -98,6 +92,13 @@ const Hero2 = () => {
       ],
     },
   ];
+const Hero2 = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const autoPlayRef = useRef(null);
+
+  // Slides with 3 images each
+
 
   // Auto slide every 8 seconds
   useEffect(() => {
@@ -108,7 +109,7 @@ const Hero2 = () => {
     return () => {
       if (autoPlayRef.current) clearInterval(autoPlayRef.current);
     };
-  }, [slides.length]);
+  }, []);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -162,7 +163,7 @@ const Hero2 = () => {
 
       {/* Slides Container */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <Motion.div
           key={currentSlide}
           className="absolute inset-0 w-full h-full"
           initial={{ opacity: 0 }}
@@ -173,7 +174,7 @@ const Hero2 = () => {
           {/* Three Images Grid - With Small Gaps */}
           <div className="grid grid-cols-1 md:grid-cols-3 h-full w-full gap-2 md:gap-4 lg:gap-6 p-2 md:p-4 lg:p-6">
             {slides[currentSlide].images.map((img, index) => (
-              <motion.div
+              <Motion.div
                 key={img.id}
                 className="relative h-full w-full overflow-hidden group"
                 initial={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -204,7 +205,7 @@ const Hero2 = () => {
                 {/* Always Visible Description */}
                 <div className="absolute bottom-10 text-center justify-center left-0 right-0 p-4 md:p-6 lg:p-8 text-white z-10">
                   {/* Small Category Text */}
-                  <motion.div
+                  <Motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.2 + 0.5 }}
@@ -212,36 +213,36 @@ const Hero2 = () => {
                     <p className="text-xs md:text-sm font-medium tracking-widest text-white/80 mb-1 md:mb-2">
                       {img.category}
                     </p>
-                  </motion.div>
+                  </Motion.div>
 
                   {/* Big Title Text */}
-                  <motion.h3
+                  <Motion.h3
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.2 + 0.6 }}
                     className="text-xl md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2"
                   >
                     {img.title}
-                  </motion.h3>
+                  </Motion.h3>
 
                   {/* Small Detail Text */}
-                  <motion.p
+                  <Motion.p
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.2 + 0.7 }}
                     className="text-xs md:text-sm font-light text-white/70 max-w-xs translate-x-15"
                   >
                     {img.description}
-                  </motion.p>
+                  </Motion.p>
                 </div>
 
                 {/* Hover Button - Overflows from bottom */}
-                <motion.div
+                <Motion.div
                   className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-visible"
                   initial={false}
                   animate={{}}
                 >
-                  <motion.button
+                  <Motion.button
                     whileHover={{
                       scale: 1.05,
                       y: -5,
@@ -251,18 +252,18 @@ const Hero2 = () => {
                   >
                     Shop Now
                     <ArrowRight className="w-4 h-4 md:w-3 md:h-3" />
-                  </motion.button>
-                </motion.div>
+                  </Motion.button>
+                </Motion.div>
 
                 {/* Subtle Border */}
                 <div className="absolute inset-0 border border-white/5 group-hover:border-white/20 transition-all duration-500"></div>
 
                 {/* Hover Overlay Enhancement */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
-        </motion.div>
+        </Motion.div>
       </AnimatePresence>
 
       {/* Navigation Arrows - Large and Clean */}
@@ -300,7 +301,7 @@ const Hero2 = () => {
               }`}
             >
               {currentSlide === index && (
-                <motion.div
+                <Motion.div
                   className="h-full bg-gradient-to-r from-white via-white to-white/80"
                   initial={{ width: "0%" }}
                   animate={{ width: "100%" }}

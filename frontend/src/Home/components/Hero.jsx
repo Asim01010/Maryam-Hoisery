@@ -1,18 +1,8 @@
+import {useNavigate} from "react-router-dom";
 // Hero.jsx
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, Pause, ArrowRight } from "lucide-react";
-
-const Hero = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const autoPlayRef = useRef(null);
-
-  // Navbar height - adjust this to match your navbar
-  const NAVBAR_HEIGHT = 181; // 181px from your measurement
 
   const slides = [
     {
@@ -55,6 +45,19 @@ const Hero = () => {
       bgColor: "bg-gradient-to-br from-gray-900 via-gray-800 to-black",
     },
   ];
+const Hero = () => {
+ const navigate=useNavigate();
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const autoPlayRef = useRef(null);
+
+  // Navbar height - adjust this to match your navbar
+  const NAVBAR_HEIGHT = 110;
+
+
 
   // Directions for description animation
   const directionVariants = {
@@ -81,7 +84,7 @@ const Hero = () => {
         clearInterval(autoPlayRef.current);
       }
     };
-  }, [slides.length, isPlaying]);
+  }, [isPlaying]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -171,6 +174,8 @@ const Hero = () => {
     };
 
     loadImages();
+    const fallback=setTimeout(()=>setIsLoaded(true),2500);
+    return ()=>clearTimeout(fallback);
   }, []);
 
   // Calculate height based on navbar
@@ -178,7 +183,7 @@ const Hero = () => {
 
   return (
     <div
-      className="relative w-full overflow-hidden"
+      className="relative isolate w-full overflow-hidden bg-neutral-800"
       style={{ height: heroHeight }}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -198,7 +203,7 @@ const Hero = () => {
 
       {/* Background Images with Slower Transition */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <Motion.div
           key={currentSlide}
           className="absolute inset-0 w-full h-full"
           initial={{ opacity: 0, scale: 1.1 }}
@@ -231,7 +236,7 @@ const Hero = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/20" />
-        </motion.div>
+        </Motion.div>
       </AnimatePresence>
 
       {/* Navigation Arrows with enhanced design */}
@@ -261,7 +266,7 @@ const Hero = () => {
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl w-full">
           <AnimatePresence mode="wait">
-            <motion.div
+            <Motion.div
               key={currentSlide}
               initial={
                 directionVariants[slides[currentSlide].descriptionDirection]
@@ -285,7 +290,7 @@ const Hero = () => {
               className={`max-w-2xl ${slides[currentSlide].textColor}`}
             >
               {/* Subtle Badge with enhanced animation */}
-              <motion.span
+              <Motion.span
                 initial={{ scale: 0, rotate: -10 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{
@@ -300,10 +305,10 @@ const Hero = () => {
                   <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
                   New Collection
                 </span>
-              </motion.span>
+              </Motion.span>
 
               {/* Title with letter-by-letter animation */}
-              <motion.h1
+              <Motion.h1
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{
@@ -314,7 +319,7 @@ const Hero = () => {
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight"
               >
                 {slides[currentSlide].title.split("").map((letter, index) => (
-                  <motion.span
+                  <Motion.span
                     key={index}
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -325,12 +330,12 @@ const Hero = () => {
                     className="inline-block"
                   >
                     {letter}
-                  </motion.span>
+                  </Motion.span>
                 ))}
-              </motion.h1>
+              </Motion.h1>
 
               {/* Description with enhanced animation */}
-              <motion.p
+              <Motion.p
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{
@@ -341,10 +346,10 @@ const Hero = () => {
                 className="text-lg sm:text-xl md:text-2xl mb-10 opacity-95 max-w-xl leading-relaxed"
               >
                 {slides[currentSlide].description}
-              </motion.p>
+              </Motion.p>
 
               {/* Enhanced CTA Button */}
-              <motion.button
+              <Motion.button onClick={()=>navigate(["/products","/products?q=Linen","/products?category=Hoodies,Jackets,Sweaters"][currentSlide])}
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{
@@ -367,39 +372,21 @@ const Hero = () => {
                   {slides[currentSlide].cta}
                   <ArrowRight className="w-5 h-5" />
                 </span>
-                <motion.div
+                <Motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                   initial={{ x: "-100%" }}
                   whileHover={{ x: "100%" }}
                   transition={{ duration: 0.6, ease: "easeInOut" }}
                 />
-              </motion.button>
-            </motion.div>
+              </Motion.button>
+            </Motion.div>
           </AnimatePresence>
         </div>
       </div>
 
-      {/* Enhanced play/pause button */}
-      <motion.button
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{
-          delay: 0.9,
-          duration: 0.5,
-        }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="px-8 py-4 bg-white text-black font-semibold text-lg rounded-full shadow-lg hover:shadow-xl transition-shadow duration-300 relative overflow-hidden group"
-      >
-        <span className="relative z-10 flex items-center gap-2">
-          {slides[currentSlide].cta}
-          <ArrowRight className="w-5 h-5" />
-        </span>
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></div>
-      </motion.button>
-
+<button aria-label={isPlaying?"Pause slides":"Play slides"} onClick={toggleAutoPlay} className="absolute bottom-6 right-5 z-20 rounded-full p-3 bg-black/50 text-white">{isPlaying?<Pause size={16}/>:<Play size={16}/>}</button>
       {/* Enhanced slide counter */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.6 }}
@@ -408,10 +395,10 @@ const Hero = () => {
         <span className="font-bold text-lg">{currentSlide + 1}</span>
         <span className="text-white/60">/</span>
         <span className="text-white/60">{slides.length}</span>
-      </motion.div>
+      </Motion.div>
 
       {/* Enhanced swipe instructions for mobile */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.7 }}
@@ -422,7 +409,7 @@ const Hero = () => {
           Swipe
           <span className="w-4 h-4 border-t-2 border-r-2 border-white rotate-45"></span>
         </span>
-      </motion.div>
+      </Motion.div>
 
       {/* Enhanced Slide Indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center space-x-3">
@@ -436,7 +423,7 @@ const Hero = () => {
             {/* Outer glow effect */}
             <div className="absolute -inset-2 bg-white/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-            <motion.div
+            <Motion.div
               className={`h-1.5 rounded-full bg-white/50 overflow-hidden backdrop-blur-lg relative ${
                 currentSlide === index ? "shadow-lg shadow-white/20" : ""
               }`}
@@ -458,7 +445,7 @@ const Hero = () => {
             >
               {/* Progress indicator for active slide */}
               {currentSlide === index && (
-                <motion.div
+                <Motion.div
                   className="h-full bg-gradient-to-r from-white via-white to-white/80"
                   initial={{ width: "0%" }}
                   animate={{ width: "100%" }}
@@ -472,36 +459,13 @@ const Hero = () => {
                   }}
                 />
               )}
-            </motion.div>
+            </Motion.div>
           </button>
         ))}
       </div>
 
-      {/* Enhanced Social Links */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 2 }}
-        className="absolute top-8 right-4 z-20 flex flex-col gap-3"
-      >
-        {["Instagram", "Twitter", "Pinterest"].map((social, index) => (
-          <motion.a
-            key={social}
-            href="#"
-            className="text-white/80 hover:text-white text-sm font-medium flex items-center gap-2 hover:translate-x-[-4px] transition-all duration-300 group"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 2 + index * 0.1 }}
-            whileHover={{ scale: 1.05 }}
-          >
-            <span className="w-6 h-[1px] bg-white/50 group-hover:bg-white transition-all duration-300 group-hover:w-8"></span>
-            {social}
-          </motion.a>
-        ))}
-      </motion.div>
-
       {/* Subtle floating elements for depth */}
-      <motion.div
+      <Motion.div
         animate={{
           y: [0, -20, 0],
           transition: {
@@ -512,7 +476,7 @@ const Hero = () => {
         }}
         className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-full blur-3xl"
       />
-      <motion.div
+      <Motion.div
         animate={{
           y: [0, 20, 0],
           transition: {

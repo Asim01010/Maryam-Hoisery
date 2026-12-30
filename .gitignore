@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+backend/uploads/
+backend/.mongo-dev/
+backend-backup-*/
+backend-overlay/
+*.log
+backend/mh-test-*/
+
+/AmberGarden3D/
+/Amber_Garden_Interior.png
+/.vercel/
+/frontend/.vercel/
