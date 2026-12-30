@@ -147,7 +147,7 @@ function Details({ p, reviews }) {
           {p.images.length > 1 && (
             <div className="flex gap-3 overflow-auto p-1 mt-3">
               {p.images.map((src, i) => (
-                <button
+                <button data-press
                   key={i}
                   aria-label={"Photo " + (i + 1)}
                   aria-pressed={photo === i}
@@ -162,7 +162,7 @@ function Details({ p, reviews }) {
         </div>
         <div className="min-w-0 lg:pt-6">
           <p className="uppercase text-xs tracking-[.18em] text-teal-700">
-            {p.brand || "Maryam Hosiery"} · {p.gender}
+            {p.brand || "Maryam Undergarments"} · {p.gender}
           </p>
           <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold my-3 break-words">
             {p.name}
@@ -193,7 +193,7 @@ function Details({ p, reviews }) {
                 "for",
                 p.gender.toLowerCase(),
                 "by",
-                p.brand || "Maryam Hosiery",
+                p.brand || "Maryam Undergarments",
               ]
                 .filter(Boolean)
                 .join(" ") + "."}
@@ -203,7 +203,7 @@ function Details({ p, reviews }) {
           </div>
           <div className="flex flex-wrap gap-3">
             {colors.map((c) => (
-              <button
+              <button data-press
                 key={c}
                 aria-pressed={c === color}
                 onClick={() => {
@@ -227,7 +227,7 @@ function Details({ p, reviews }) {
           <h2 className="font-semibold mt-6 mb-3">Size</h2>
           <div className="flex flex-wrap gap-2">
             {options.map((v) => (
-              <button
+              <button data-press
                 key={v.size}
                 disabled={!v.stock}
                 aria-pressed={variant === v}
@@ -254,7 +254,7 @@ function Details({ p, reviews }) {
           </p>
           <div className="flex gap-3 items-center">
             <div className="border border-stone-300 rounded-lg flex items-center">
-              <button
+              <button data-press
                 className="p-3"
                 aria-label="Decrease quantity"
                 disabled={qty <= 1}
@@ -263,7 +263,7 @@ function Details({ p, reviews }) {
                 <Minus size={16} />
               </button>
               {qty}
-              <button
+              <button data-press
                 className="p-3"
                 aria-label="Increase quantity"
                 disabled={qty >= remaining}
@@ -272,7 +272,7 @@ function Details({ p, reviews }) {
                 <Plus size={16} />
               </button>
             </div>
-            <button
+            <button data-press
               aria-pressed={has(p.id)}
               onClick={() => toggle(p)}
               className="flex gap-2 items-center text-sm"
@@ -282,7 +282,7 @@ function Details({ p, reviews }) {
             </button>
           </div>
           <div className="grid grid-cols-2 gap-3 my-5">
-            <button
+            <button data-press
               disabled={qty > remaining}
               onClick={() => buy(false)}
               className="flex justify-center items-center gap-2 py-4 rounded-xl bg-teal-900 text-white disabled:opacity-50"
@@ -290,7 +290,7 @@ function Details({ p, reviews }) {
               <ShoppingBag size={17} />
               Add to cart
             </button>
-            <button
+            <button data-press
               disabled={qty > remaining}
               onClick={() => buy(true)}
               className="border rounded-xl border-teal-900 font-semibold disabled:opacity-50"

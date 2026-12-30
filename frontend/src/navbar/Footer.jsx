@@ -8,10 +8,10 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
         <div className="col-span-2">
           <Link to="/" className="uppercase text-2xl font-black">
-            Maryam Hosiery
+            Maryam Undergarments
           </Link>
           <p className="text-neutral-400 text-sm mt-3">
-            © {new Date().getFullYear()} Maryam Hosiery
+            © {new Date().getFullYear()} Maryam Undergarments
           </p>
         </div>
         {[

@@ -84,7 +84,7 @@ const Register = () => {
     <AuthLayout
       image="https://images.unsplash.com/photo-1558769132-cb1a40ed0ada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80"
       heading="Make it yours"
-      text="Track your orders and get updates from Maryam Hosiery."
+      text="Track your orders and get updates from Maryam Undergarments."
     >
       <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
         Create account

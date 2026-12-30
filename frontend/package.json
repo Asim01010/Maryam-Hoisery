@@ -16,14 +16,8 @@
     "dev:admin": "node tests/local-admin.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@reduxjs/toolkit": "^2.17.0",
-    "framer-motion": "^12.31.0",
-    "lucide-react": "^0.563.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-icons": "^5.5.0",
-    "react-redux": "^9.3.3",
-    "tailwindcss": "^4.1.18",
     "bcryptjs": "^3.0.3",
     "colors": "^1.4.0",
     "compression": "^1.8.2",
@@ -31,26 +25,34 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
+    "framer-motion": "^12.31.0",
+    "gsap": "^3.15.1",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.563.0",
     "mongoose": "^9.13.6",
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
+    "next": "16.5.3",
     "nodemailer": "^11.4.1",
-    "zod": "^4.6.7",
-    "next": "16.5.3"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0",
+    "react-redux": "^9.3.3",
+    "tailwindcss": "^4.1.18",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/express": "^5",
+    "@types/node": "^24",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
-    "@tailwindcss/postcss": "^4.1.18",
-    "typescript": "^5.9.3",
-    "@types/node": "^24",
-    "@types/express": "^5"
+    "typescript": "^5.9.3"
   }
 }

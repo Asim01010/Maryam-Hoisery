@@ -1,0 +1,83 @@
+.product-card {
+  min-width: 0;
+  color: #142e2a;
+}
+.product-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f1f3f0;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px #153e3510;
+}
+.product-photo, .product-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-alt { opacity: 0; }
+.product-flag {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .07em;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 30px;
+  color: white;
+}
+.product-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: #fffffff2;
+  box-shadow: 0 2px 12px #142e2a14;
+}
+.product-icon:hover { background: white; color: #0c6552; }
+.product-icon[aria-pressed=true] { background: #fff0ee; color: #c2364b; }
+.product-choose {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  border-radius: 12px;
+  background: #103f39f5;
+  box-shadow: 0 3px 14px #12342b24;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.product-choose:hover { background: #116555; }
+.product-card :is(button,a):focus-visible, .shop-preview :focus-visible {
+  outline: 3px solid #168876;
+  outline-offset: -3px;
+}
+@media (hover:hover) and (pointer:fine) {
+  .product-card:hover .product-alt { opacity: 1; }
+  .product-card:hover .product-frame { box-shadow: 0 16px 26px -12px #103f3952; }
+  .product-card:not(:hover):not(:focus-within) .product-choose {
+    translate: 0 120%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .product-frame { transition: box-shadow .35s; }
+  .product-alt { transition: opacity .45s; }
+  .product-choose { transition: translate .32s cubic-bezier(.2,.7,.2,1), opacity .25s, background .2s; }
+  .product-icon { transition: background .2s, color .2s; }
+}
+@media (max-width: 520px) {
+  .product-frame { border-radius: 13px; }
+  .product-choose { left: 7px; right: 7px; bottom: 7px; font-size: 12px; gap: 4px; }
+  .product-flag { padding: 4px 7px; font-size: 9px; }
+}

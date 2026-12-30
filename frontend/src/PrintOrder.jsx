@@ -17,7 +17,7 @@ export default function PrintOrder({ order }) {
     </button>
     {selected && createPortal(
       <section className="order-sheet">
-        <h1 className="text-2xl font-bold">Maryam Hosiery</h1>
+        <h1 className="text-2xl font-bold">Maryam Undergarments</h1>
         <p>Order #{order._id} · {new Date(order.createdAt).toLocaleDateString()}</p>
         <p className="capitalize">{order.status} · Cash on delivery · Payment {order.paymentStatus}</p>
         <h2 className="mt-6 font-bold">Deliver to</h2>

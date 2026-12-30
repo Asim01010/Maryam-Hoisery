@@ -360,7 +360,7 @@ export default function Admin() {
         <header className="flex flex-wrap justify-between items-center mb-8 gap-4">
           <div>
             <p className="text-slate-500 text-sm mb-1">
-              Maryam Hosiery / {user.name}
+              Maryam Undergarments / {user.name}
             </p>
             <h1 className="font-bold tracking-tight text-3xl">{tab}</h1>
           </div>

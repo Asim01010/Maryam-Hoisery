@@ -4,7 +4,7 @@ import { motion as Motion } from "framer-motion";
 import { Eye, EyeOff, AlertCircle } from "lucide-react";
 import { Link } from "@/navigation";
 
-export const BRAND = "Maryam Hosiery"; // <- replace with your store name
+export const BRAND = "Maryam Undergarments"; // <- replace with your store name
 export const ACCENT = "#48CAB2";
 
 export const AuthLayout = ({ image, heading, text, children }) => (

@@ -1,7 +1,7 @@
 import { Link } from "@/navigation";
 import { useCart } from "../../Cart/useCart";
 import { useState, useEffect } from "react";
-import { motion as Motion } from "framer-motion";
+import { motion as Motion, useReducedMotion } from "framer-motion";
 import { X, ShoppingBag } from "lucide-react";
 import { Stars } from "./FilterControls";
 import { priceInfo } from "../utils/productHelpers";
@@ -10,6 +10,7 @@ import { formatPKR } from "../utils/formatPKR";
 
 // Stock is read per size+color variant, exactly like the real schema will work.
 const QuickView = ({ product: p, onClose, onAdd }) => {
+  const reduce = useReducedMotion();
   const { items } = useCart();
   const colors = [...new Set(p.variants.map((v) => v.color))];
   const [color, setColor] = useState(
@@ -59,10 +60,10 @@ const QuickView = ({ product: p, onClose, onAdd }) => {
         role="dialog"
         aria-modal="true"
         aria-label={p.name}
-        initial={{ y: 30, scale: 0.97 }}
+        initial={reduce ? false : { y: 30, scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
-        exit={{ y: 20, opacity: 0 }}
-        className="relative bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto grid md:grid-cols-2"
+        exit={{ y: reduce ? 0 : 20, opacity: 0 }}
+        className="shop-preview rounded-3xl shadow-2xl relative bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto grid md:grid-cols-2"
       >
         <button
           onClick={onClose}
@@ -160,7 +161,7 @@ const QuickView = ({ product: p, onClose, onAdd }) => {
               onAdd(p, variant);
               onClose();
             }}
-            className="mt-auto w-full py-3.5 bg-[#48CAB2] hover:bg-[#3da890] text-white font-semibold flex items-center justify-center gap-2 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+            className="mt-auto w-full py-3.5 rounded-xl bg-[#103f39] hover:bg-[#116555] text-white font-semibold flex items-center justify-center gap-2 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
           >
             <ShoppingBag className="w-5 h-5" />{" "}
             {remaining > 0

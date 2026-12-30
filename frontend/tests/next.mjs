@@ -37,7 +37,7 @@ try {
   for (const route of ["/", "/account", "/admin", "/products", "/cart", "/checkout", "/login", "/register"]) {
     const page = await fetch(root + route);
     assert.equal(page.status, 200, route);
-    assert.match(await page.text(), /Maryam Hosiery/);
+    assert.match(await page.text(), /Maryam Undergarments/);
   }
   await import("../../Test-Backend.mjs");
   console.log("PASS production Next.js routes and API");

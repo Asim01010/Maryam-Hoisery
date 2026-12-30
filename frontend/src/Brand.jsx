@@ -3,7 +3,7 @@ export default function Brand() {
   return (
     <Link
       to="/"
-      aria-label="Maryam Hosiery home"
+      aria-label="Maryam Undergarments home"
       className="relative inline-block pb-3 shrink-0"
     >
       <span
@@ -23,10 +23,10 @@ export default function Brand() {
         Maryam
       </span>
       <span
-        className="absolute -bottom-0.5 right-1 text-[12px] sm:text-[15px] text-gray-500"
+        className="absolute -bottom-0.5 right-1 whitespace-nowrap text-[12px] sm:text-[15px] text-gray-500"
         style={{ fontFamily: "'Fjalla One',sans-serif" }}
       >
-        Hosiery
+        Undergarments
       </span>
     </Link>
   );
